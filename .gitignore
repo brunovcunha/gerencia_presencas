@@ -1,0 +1,21 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+
+
+# Arquivos gerados pelo Gradle
+.gradle/
+build/
+**/build/
+
+# Configurações locais
+local.properties
+
+# Arquivos do Android Studio
+.idea/
+*.iml
+
+# Arquivos compilados
+*.apk
+*.aab
+*.dex
