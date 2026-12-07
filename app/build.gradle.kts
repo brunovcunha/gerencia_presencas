@@ -15,7 +15,7 @@ android {
         minSdk = 30          // Android 11
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "1.1"
     }
 
     buildTypes {
