@@ -88,7 +88,7 @@ O app guarda **apenas as faltas**. Uma reunião é considerada realizada quando 
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+   git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git](https://github.com/brunovcunha/gerencia_presencas.git
    ```
 
 2. No Android Studio, escolha **File → Open** e selecione a pasta do projeto.
