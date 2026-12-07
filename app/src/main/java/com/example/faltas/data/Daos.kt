@@ -23,6 +23,15 @@ interface ParticipanteDao {
 
     @Delete
     suspend fun excluir(participante: Participante)
+
+    @Query("SELECT * FROM participante")
+    suspend fun listarTodos(): List<Participante>
+
+    @Insert
+    suspend fun inserirTodos(participantes: List<Participante>)
+
+    @Query("DELETE FROM participante")
+    suspend fun apagarTodos()
 }
 
 @Dao
@@ -42,6 +51,15 @@ interface ReuniaoDao {
     /** IDs das reuniões do período, da mais recente para a mais antiga. */
     @Query("SELECT id FROM reuniao WHERE data BETWEEN :inicio AND :fim ORDER BY data DESC")
     fun idsNoPeriodo(inicio: Long, fim: Long): Flow<List<Long>>
+
+    @Query("SELECT * FROM reuniao")
+    suspend fun listarTodas(): List<Reuniao>
+
+    @Insert
+    suspend fun inserirTodas(reunioes: List<Reuniao>)
+
+    @Query("DELETE FROM reuniao")
+    suspend fun apagarTodas()
 }
 
 @Dao
@@ -64,4 +82,10 @@ interface FaltaDao {
     """
     )
     fun noPeriodo(inicio: Long, fim: Long): Flow<List<FaltaRegistro>>
+
+    @Query("SELECT * FROM falta")
+    suspend fun listarTodas(): List<Falta>
+
+    @Query("DELETE FROM falta")
+    suspend fun apagarTodas()
 }

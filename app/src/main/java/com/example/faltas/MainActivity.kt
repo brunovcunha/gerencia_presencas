@@ -1,5 +1,7 @@
 package com.example.faltas
 
+import androidx.compose.material.icons.filled.Share
+import com.example.faltas.ui.BackupScreen
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -50,8 +52,13 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AppPrincipal(vm: FaltasViewModel = viewModel()) {
     var aba by rememberSaveable { mutableIntStateOf(0) }
-    val titulos = listOf("Lançar faltas", "Participantes", "Análise")
-    val icones = listOf(Icons.Default.DateRange, Icons.Default.Person, Icons.Default.Warning)
+    val titulos = listOf("Lançar faltas", "Participantes", "Análise", "Backup")
+    val icones = listOf(
+        Icons.Default.DateRange,
+        Icons.Default.Person,
+        Icons.Default.Warning,
+        Icons.Default.Share
+    )
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(titulos[aba]) }) },
@@ -72,7 +79,8 @@ fun AppPrincipal(vm: FaltasViewModel = viewModel()) {
         when (aba) {
             0 -> CalendarioScreen(vm, modifier)
             1 -> ParticipantesScreen(vm, modifier)
-            else -> AnaliseScreen(vm, modifier)
+            2 -> AnaliseScreen(vm, modifier)
+            else -> BackupScreen(vm, modifier)
         }
     }
 }

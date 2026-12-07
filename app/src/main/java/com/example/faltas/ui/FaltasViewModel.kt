@@ -1,5 +1,7 @@
 package com.example.faltas.ui
 
+import android.net.Uri
+import com.example.faltas.data.Backup
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -131,6 +133,33 @@ class FaltasViewModel(app: Application) : AndroidViewModel(app) {
             reuniaoDao.excluirPorData(_data.value.toEpochDay())
             _listaSalva.value = false
             _marcados.value = emptySet()
+        }
+    }
+
+    // ---------- Backup ----------
+
+    fun exportarBackup(uri: Uri, aoConcluir: (String) -> Unit) {
+        viewModelScope.launch {
+            val mensagem = try {
+                Backup.exportar(getApplication<Application>(), db, uri)
+                "Backup salvo com sucesso"
+            } catch (e: Exception) {
+                "Não foi possível salvar o backup: ${e.message}"
+            }
+            aoConcluir(mensagem)
+        }
+    }
+
+    fun importarBackup(uri: Uri, aoConcluir: (String) -> Unit) {
+        viewModelScope.launch {
+            val mensagem = try {
+                Backup.importar(getApplication<Application>(), db, uri)
+                carregarDia(_data.value) // atualiza a lista de faltas da data aberta
+                "Backup restaurado com sucesso"
+            } catch (e: Exception) {
+                "Não foi possível restaurar: ${e.message}"
+            }
+            aoConcluir(mensagem)
         }
     }
 
